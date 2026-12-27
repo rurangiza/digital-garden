@@ -24,6 +24,16 @@ export default function Home() {
             </a>
           </li>
           <li>
+            {/* One letter is hard to tap: the pseudo-element widens the target. */}
+            <a
+              className="link relative flex min-h-11 items-center after:absolute after:-inset-x-4 after:inset-y-0"
+              href="https://x.com/arurangi"
+              aria-label="X, formerly Twitter"
+            >
+              X
+            </a>
+          </li>
+          <li>
             <a
               className="link flex min-h-11 items-center"
               href="https://www.linkedin.com/in/rurangiza"
