@@ -38,7 +38,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={wotfard.className}>
-      <body>
+      <body className="relative min-h-dvh">
         <main className="isolate mx-auto max-w-[67.5rem] px-5.5 pt-10 pb-16 md:px-9 md:pt-18 md:pb-24 lg:px-14">
           {children}
         </main>
