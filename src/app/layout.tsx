@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { wotfard } from "styles/fonts";
 
 const description =
-  "I work as an AI engineer in Brussels, and on the side I like building tools for learning and thinking creatively.";
+  "I work as an AI engineer in Brussels, focused on shipping agents you can trust in production. On the side, I like building tools for learning and thinking creatively.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rurangiza.com"),

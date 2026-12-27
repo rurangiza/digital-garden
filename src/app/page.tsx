@@ -10,9 +10,9 @@ export default function Home() {
           Arsène Rurangiza
         </h1>
         <p className="text-base text-pretty">
-          I work as an AI engineer, and on the side I like building tools for
-          learning and thinking creatively. My favourite part is when two ideas
-          that seemed unrelated turn out to connect.
+          I work as an AI engineer, focused on shipping agents you can trust in
+          production. On the side, I like building tools for learning and
+          thinking creatively.
         </p>
         <ul className="flex flex-wrap gap-x-4 gap-y-2 text-ink">
           <li>
