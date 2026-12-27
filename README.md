@@ -1,5 +1,10 @@
 # Site
-### This is my developer blog
+### My personal site: [rurangiza.com](https://rurangiza.com)
+
+My work history and side projects, shown as two branches of the same git tree.
+
+- Edit the content in `src/content`.
+- `pnpm dev` starts the site locally.
 
 >[!NOTE]
-> I built this blog using [Typescript](https://www.typescriptlang.org/), [Next.js](https://nextjs.org/learn), [MDX](https://nextjs.org/docs/pages/building-your-application/configuring/mdx), [ContentLayer](https://contentlayer.dev/docs/sources/files/mdx-d747e46d), [Rehype Pretty Code](https://rehype-pretty.pages.dev/), [Shiki](https://shiki.style/) and [Tailwind](https://tailwindcss.com/).
+> Built with [Typescript](https://www.typescriptlang.org/), [Next.js](https://nextjs.org/learn) and [Tailwind](https://tailwindcss.com/). The old blog posts are kept in `posts`, but the site no longer shows them.
