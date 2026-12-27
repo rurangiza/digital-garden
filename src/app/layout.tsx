@@ -1,8 +1,9 @@
 import "./globals.css";
-import type { Metadata } from "next";
-import Footer from "@/app/components/Footer/Footer";
-import Navbar from "@/app/components/Navbar/Navbar";
+import type { Metadata, Viewport } from "next";
 import { wotfard } from "styles/fonts";
+
+const description =
+  "I work as an AI engineer in Brussels, and on the side I like building tools for learning and thinking creatively.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rurangiza.com"),
@@ -13,7 +14,21 @@ export const metadata: Metadata = {
     default: "Arsène Rurangiza",
     template: "%s | Arsène Rurangiza",
   },
-  description: "Software developer, indie-hacker, music lover",
+  description,
+  openGraph: {
+    title: "Arsène Rurangiza",
+    description,
+    url: "/",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
 };
 
 export default function RootLayout({
@@ -23,12 +38,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={wotfard.className}>
-      <body className="my-8">
-        <div className="min-h-screen flex flex-col justify-between pt-0 md:pt-8 p-8">
-          <main className="max-w-[680px] mx-auto w-full space-y-4">
-            {children}
-          </main>
-        </div>
+      <body>
+        <main className="isolate mx-auto flex max-w-[624px] flex-col gap-12 px-6 pt-12 pb-16 md:py-24">
+          {children}
+        </main>
       </body>
     </html>
   );
