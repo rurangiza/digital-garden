@@ -44,6 +44,7 @@ export function Dot({
   y = "var(--node)",
   size,
   className,
+  isCurrent,
 }: {
   lane: Lane;
   /** Where its middle sits. By default, next to the name. */
@@ -51,11 +52,14 @@ export function Dot({
   /** In line thicknesses. */
   size: number;
   className: string;
+  /** The background lines its dots up with this one. */
+  isCurrent?: boolean;
 }) {
   const diameter = `var(--line) * ${size}`;
 
   return (
     <span
+      data-current-commit={isCurrent}
       className={`absolute rounded-full ${className}`}
       style={{
         left: `calc(${lanes[lane]} + (var(--line) - ${diameter}) / 2)`,
@@ -76,7 +80,7 @@ export function CurrentCommit() {
         size={1.6}
         className="bg-accent opacity-0 motion-safe:animate-pulse-ring"
       />
-      <Dot lane="side" size={1.6} className="bg-accent" />
+      <Dot lane="side" size={1.6} className="bg-accent" isCurrent />
     </>
   );
 }

@@ -1,10 +1,12 @@
 import BranchSwitcher from "@/app/components/BranchSwitcher/BranchSwitcher";
+import DotGrid from "@/app/components/DotGrid/DotGrid";
 import ExperienceTree from "@/app/components/GitTree/ExperienceTree";
 import SideProjectsTree from "@/app/components/GitTree/SideProjectsTree";
 
 export default function Home() {
   return (
     <>
+      <DotGrid />
       <header>
         <h1 className="text-big">Arsène Rurangiza</h1>
         <p className="max-w-[23em] text-big text-pretty text-soft">
