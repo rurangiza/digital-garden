@@ -1,19 +1,38 @@
-import Articles from "@/app/components/Articles/Articles";
-import Image from 'next/image'
+import BranchSwitcher from "@/app/components/BranchSwitcher/BranchSwitcher";
+import ExperienceTree from "@/app/components/GitTree/ExperienceTree";
+import SideProjectsTree from "@/app/components/GitTree/SideProjectsTree";
 
 export default function Home() {
   return (
     <>
-        <div className="md:col-span-4 sm:col-span-1">
-          <h2 style={{marginTop: "0px"}}>Arsène Rurangiza</h2>
-          <p>
-            I work as a software engineer at DPG Media. I like to build tools that help you learn and connect ideas.
-          </p>
-        </div>
-      <section className="mt-12">
-        <h4>Writings</h4>
-        <Articles/>
-      </section>
+      <header className="flex flex-col gap-4">
+        <h1 className="text-2xl font-semibold tracking-[-0.04em] text-ink">
+          Arsène Rurangiza
+        </h1>
+        <p className="text-base text-pretty">
+          I work as an AI engineer, and on the side I like building tools for
+          learning and thinking creatively. My favourite part is when two ideas
+          that seemed unrelated turn out to connect.
+        </p>
+        <ul className="flex flex-wrap gap-x-4 gap-y-2 text-ink">
+          <li>
+            <a className="link py-3" href="https://github.com/rurangiza">
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a className="link py-3" href="https://www.linkedin.com/in/rurangiza">
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+      </header>
+      <BranchSwitcher
+        panels={{
+          main: <ExperienceTree />,
+          "side-projects": <SideProjectsTree />,
+        }}
+      />
     </>
   );
 }

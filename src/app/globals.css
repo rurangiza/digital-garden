@@ -1,100 +1,91 @@
 @import 'tailwindcss';
-@import "../../styles/syntax-highlighting.css";
 
 :root {
-  --background: #FFFFFF;
-  --foreground-header: hsl(220, 23%, 5%);
-  /* --foreground: hsl(210, 23%, 5%); */
-  /* --foreground-text: hsla(210, 23%, 5%, 0.816); */
-  --foreground-text: #383a3c;
-  --extra: #ff0000;
-  --clr-grey: --color-gray-950;
-  --primary: #4242f9;
-  --secondary: #1949cd;
-  --selection: #FFEC8F;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-size: 20px;
-  font-kerning: normal;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* 
-Guidelines: https://practicaltypography.com/summary-of-key-rules.html
-*/
-
-p {
-  line-height: 1.5;
-  font-weight: 400;
-  hyphens: auto;
-  letter-spacing: -0.4px;
-
-  margin-top: 1.2em;
-  margin-bottom: 0.6em;
-
-  color: var(--foreground-text);
-}
-
-h1, h2, h3, h4 {
-  color: var(--foreground-header)
-}
-
-h1 {
-  font-size: 2.8rem;
-  font-weight: 700;
-  line-height: 1.3em;
-
-  margin-top: 0.8em;
-  margin-bottom: 0.4em;
-}
-h2 {
-  font-size: 1.4em;
-  font-weight: 600;
-  line-height: 1.3em;
-
-  margin-top: 0.8em;
-  margin-bottom: 0.4em;
-}
-h3 {
-  font-size: 1.4em;
-  font-weight: 600;
-  line-height: 1.3em;
-
-  margin-top: 1.2em;
-  margin-bottom: 0.4em;
-}
-
-h4 {
-  font-size: 1.2rem;
-  font-weight: 500;
-  line-height: 1.3em;
-
-  margin-top: 0.8em;
-  margin-bottom: 0.6em;
-}
-
-small {
-  font-size: 0.8rem;
-}
-
-img, picture, video, canvas, svg {
-  display: block;
-  max-width: 100%;
-}
-
-input, button, textarea, select {
-  font: inherit;
-}
-
-::selection {
-  background-color: var(--selection);
+  --paper: #ffffff;
+  --ink: #171717;
+  --body: #4d4d4d;
+  --mute: #666666;
+  --line: #e5e5e5;
+  --trunk: #b3b3b3;
+  --branch: #4242f9;
+  --mark: #ffec8f;
+  --pulse: #f5c518;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-
+    --paper: #0a0a0a;
+    --ink: #ededed;
+    --body: #b4b4b4;
+    --mute: #a1a1a1;
+    --line: #2e2e2e;
+    --trunk: #5c5c5c;
+    --branch: #a3a3ff;
+    --mark: #4a431c;
+    --pulse: #ffec8f;
   }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-trunk: var(--trunk);
+  --color-branch: var(--branch);
+  --color-mark: var(--mark);
+  /* The current commit stays bright in both themes. */
+  --color-head: #ffec8f;
+  --color-pulse: var(--pulse);
+
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  /* The last third is a pause, so the pulse stays calm. */
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    70%,
+    100% {
+      transform: scale(3.3);
+      opacity: 0;
+    }
+  }
+}
+
+html {
+  /* The branches differ in height: keep the page still when the scrollbar goes. */
+  scrollbar-gutter: stable;
+}
+
+body {
+  background: var(--paper);
+  color: var(--body);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--mark);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--branch);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--trunk);
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
 }
