@@ -1,27 +1,24 @@
 import { branchedFrom, sideProjects } from "@/content/sideProjects";
-import { Dot, Fork, Line, Rail } from "./Rail";
+import { CurrentCommit, Dot, Fork, Line, Rail, row } from "./Rail";
 
 export default function SideProjectsTree() {
   return (
     <ol>
       {sideProjects.map((project, i) => (
-        <li key={project.name} className="grid grid-cols-[2rem_minmax(0,1fr)]">
+        <li key={project.name} className={row}>
           <Rail>
-            <Line lane="main" className="inset-y-0 bg-line" />
             <Line
               lane="side"
-              className={`bottom-0 bg-branch ${i === 0 ? "top-2.5" : "top-0"}`}
+              className={`-bottom-px bg-accent ${i === 0 ? "top-(--node)" : "top-0"}`}
             />
-            <Dot
-              lane="side"
-              y={10}
-              size={11}
-              className={`border-branch ${i === 0 ? "bg-head" : "bg-paper"}`}
-              pulse={i === 0}
-            />
+            {i === 0 ? (
+              <CurrentCommit />
+            ) : (
+              <Dot lane="side" size={0.5} className="bg-paper" />
+            )}
           </Rail>
-          <div className={i === sideProjects.length - 1 ? "pb-2" : "pb-8"}>
-            <h3 className="font-medium text-ink">
+          <div className="pb-10 md:pb-13">
+            <h2 className="text-name text-balance">
               {project.url ? (
                 <a className="link" href={project.url}>
                   {project.name}
@@ -29,21 +26,28 @@ export default function SideProjectsTree() {
               ) : (
                 project.name
               )}
-            </h3>
-            <p className="mt-1 text-pretty">{project.description}</p>
+            </h2>
+            <p className="max-w-[34em] pt-3.5 text-pretty sm:text-balance">
+              {project.description}
+            </p>
           </div>
         </li>
       ))}
-      <li className="grid grid-cols-[2rem_minmax(0,1fr)]">
+      <li className={row}>
         <Rail>
-          <Line lane="main" className="top-0 h-[2.125rem] bg-line" />
-          <Line lane="side" className="top-0 h-[1.125rem] bg-branch" />
-          <Fork top={18} className="stroke-branch" />
-          <Dot lane="main" y={34} size={9} className="border-mute bg-paper" />
+          <Fork className="top-0 stroke-accent" />
+          <Dot lane="main" y="var(--lane-gap)" size={1} className="bg-ink" />
+          <Dot
+            lane="main"
+            y="var(--lane-gap)"
+            size={0.5}
+            className="bg-paper"
+          />
         </Rail>
-        <p className="pt-6 text-mute">
+        {/* The padding puts the middle of the text where the fork ends. */}
+        <p className="pt-[calc(var(--lane-gap)-0.5lh)] font-medium text-balance text-mute">
           Branched from{" "}
-          <a className="link py-3" href="#main">
+          <a className="link py-2" href="#main">
             main
           </a>{" "}
           while at {branchedFrom}

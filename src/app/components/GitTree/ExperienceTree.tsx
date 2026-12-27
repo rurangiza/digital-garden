@@ -1,5 +1,5 @@
 import { experience } from "@/content/experience";
-import { Dot, Fork, Line, Merge, Rail } from "./Rail";
+import { CurrentCommit, Dot, Fork, Line, Merge, Rail, row } from "./Rail";
 
 export default function ExperienceTree() {
   return (
@@ -8,57 +8,53 @@ export default function ExperienceTree() {
         const isCurrent = i === 0;
         const isLast = i === experience.length - 1;
         const isMerged = !isCurrent && role.description !== undefined;
-        const gap = isLast ? "" : "pb-8";
-        // Main starts at the first role, or where that role's branch leaves it.
-        const firstRoleEnd = isMerged ? "-bottom-2.5" : "h-2.5";
-        const lineEnd = isLast ? firstRoleEnd : "bottom-0";
+        const gap = isLast ? "" : "pb-10 md:pb-13";
 
         return (
-          <li key={role.name} className="grid grid-cols-[2rem_minmax(0,1fr)]">
+          <li key={role.name} className={row}>
             <Rail className="col-start-1 row-span-2 row-start-1">
               {isCurrent ? (
                 <OpenBranch />
               ) : (
                 <>
                   {isMerged && <MergedBranch />}
-                  <Line
-                    lane="main"
-                    className={`bg-trunk ${i === 1 ? "top-2.5" : "top-0"} ${lineEnd}`}
+                  <MainLine
+                    isNewest={i === 1}
+                    isOldest={isLast}
+                    isMerged={isMerged}
                   />
-                  <Dot
-                    lane="main"
-                    y={10}
-                    size={11}
-                    className="border-ink bg-paper"
-                  />
+                  <Dot lane="main" size={0.5} className="bg-paper" />
                 </>
               )}
             </Rail>
             <div
               className={`col-start-2 row-start-1 ${role.description ? "" : gap}`}
             >
-              <div className="flex flex-wrap justify-between gap-x-4">
-                <h3 className="font-medium text-ink">{role.name}</h3>
+              <div className="flex-wrap items-baseline justify-between gap-x-6 sm:flex">
+                <h2 className="text-name text-balance">{role.name}</h2>
                 {role.dates && (
-                  <span className="whitespace-nowrap text-mute tabular-nums">
+                  <span className="font-medium whitespace-nowrap text-mute tabular-nums">
                     {role.dates}
                   </span>
                 )}
               </div>
-              <p className="text-mute">{role.title}</p>
+              <p className="font-medium text-mute">{role.title}</p>
             </div>
             {isMerged && (
               <Rail className="col-start-1 row-start-2">
+                {/* Next to the first line of the description. */}
                 <Dot
                   lane="side"
-                  y={18}
-                  size={7}
-                  className="border-mute bg-mute"
+                  y="calc(0.875rem + 0.5lh)"
+                  size={0.35}
+                  className="bg-paper"
                 />
               </Rail>
             )}
             {role.description && (
-              <p className={`col-start-2 row-start-2 pt-2 text-pretty ${gap}`}>
+              <p
+                className={`col-start-2 row-start-2 max-w-[34em] pt-3.5 text-pretty sm:text-balance ${gap}`}
+              >
                 {role.description}
               </p>
             )}
@@ -69,25 +65,43 @@ export default function ExperienceTree() {
   );
 }
 
+/** Main starts at the first role, or where that role's branch leaves it. */
+function MainLine({
+  isNewest,
+  isOldest,
+  isMerged,
+}: {
+  isNewest: boolean;
+  isOldest: boolean;
+  isMerged: boolean;
+}) {
+  const top = isNewest
+    ? "top-[calc(var(--node)-var(--line)/2)] rounded-t-full"
+    : "top-0";
+  const firstRoleEnd = isMerged
+    ? "bottom-[calc(var(--node)*-1-var(--line)/2)]"
+    : "bottom-[calc(100%-var(--node)-var(--line)/2)]";
+  const bottom = isOldest ? `${firstRoleEnd} rounded-b-full` : "bottom-0";
+
+  return <Line lane="main" className={`bg-ink ${top} ${bottom}`} />;
+}
+
 /*
  * Both branches hang over the row's edge, so they always start from the next
- * node: each role begins where the previous one ended.
+ * node: each role begins where the previous one ended. The straight part runs
+ * 1px under each curve, which hides the seam.
  */
 
 /** The current role: a branch that is not merged yet. */
 function OpenBranch() {
   return (
     <>
-      <Line lane="main" className="top-0 -bottom-2.5 bg-line" />
-      <Line lane="side" className="top-2.5 bottom-1.5 bg-branch" />
-      <Fork className="-bottom-2.5 stroke-branch" />
-      <Dot
+      <Line
         lane="side"
-        y={10}
-        size={11}
-        className="border-branch bg-head"
-        pulse
+        className="top-(--node) bottom-[calc(var(--lane-gap)-var(--node)-1px)] bg-accent"
       />
+      <Fork className="-bottom-(--node) stroke-accent" />
+      <CurrentCommit />
     </>
   );
 }
@@ -96,9 +110,12 @@ function OpenBranch() {
 function MergedBranch() {
   return (
     <>
-      <Merge top={10} className="stroke-trunk" />
-      <Line lane="side" className="top-[1.625rem] bottom-1.5 bg-trunk" />
-      <Fork className="-bottom-2.5 stroke-trunk" />
+      <Merge className="top-(--node) stroke-ink" />
+      <Line
+        lane="side"
+        className="top-[calc(var(--node)+var(--lane-gap)-1px)] bottom-[calc(var(--lane-gap)-var(--node)-1px)] bg-ink"
+      />
+      <Fork className="-bottom-(--node) stroke-ink" />
     </>
   );
 }

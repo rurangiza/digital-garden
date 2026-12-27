@@ -1,43 +1,57 @@
 @import 'tailwindcss';
 
+/* Phone sizes first: the wider ones are set below. */
 :root {
   --paper: #ffffff;
-  --ink: #171717;
-  --body: #4d4d4d;
-  --mute: #666666;
-  --line: #e5e5e5;
-  --trunk: #b3b3b3;
-  --branch: #4242f9;
-  --mark: #ffec8f;
-  --pulse: #f5c518;
+  --ink: #111111;
+  --mute: #6f6f6f;
+  --soft: #767676;
+  --accent: #f2330d;
+
+  --big: clamp(1.6875rem, 3.4vw, 2.625rem);
+  --name: clamp(1.5625rem, 2.7vw, 2.125rem);
+
+  /*
+   * The git tree: how thick its line is, and how far apart the lanes are.
+   * Both are whole pixels, so the curves and straight parts meet exactly.
+   */
+  --line: 0.8125rem;
+  --lane-gap: calc(var(--line) * 3);
+  /* The middle of a role's name, where its commit sits. */
+  --node: calc(var(--name) * 0.59);
+}
+
+@media (width >= 48rem) {
+  :root {
+    --line: 1.25rem;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0a0a0a;
-    --ink: #ededed;
-    --body: #b4b4b4;
-    --mute: #a1a1a1;
-    --line: #2e2e2e;
-    --trunk: #5c5c5c;
-    --branch: #a3a3ff;
-    --mark: #4a431c;
-    --pulse: #ffec8f;
+    --paper: #0d0d0d;
+    --ink: #f2f2f2;
+    --mute: #a0a0a0;
+    --soft: #7d7d7d;
+    --accent: #ff4a24;
   }
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-ink: var(--ink);
-  --color-body: var(--body);
   --color-mute: var(--mute);
-  --color-line: var(--line);
-  --color-trunk: var(--trunk);
-  --color-branch: var(--branch);
-  --color-mark: var(--mark);
-  /* The current commit stays bright in both themes. */
-  --color-head: #ffec8f;
-  --color-pulse: var(--pulse);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent);
+
+  --text-big: var(--big);
+  --text-big--line-height: 1.14;
+  --text-big--letter-spacing: -0.035em;
+  --text-big--font-weight: 600;
+  --text-name: var(--name);
+  --text-name--line-height: 1.18;
+  --text-name--letter-spacing: -0.03em;
+  --text-name--font-weight: 600;
 
   --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 
@@ -45,11 +59,11 @@
   @keyframes pulse-ring {
     0% {
       transform: scale(1);
-      opacity: 0.6;
+      opacity: 0.45;
     }
     70%,
     100% {
-      transform: scale(3.3);
+      transform: scale(2.1);
       opacity: 0;
     }
   }
@@ -62,30 +76,36 @@ html {
 
 body {
   background: var(--paper);
-  color: var(--body);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  color: var(--ink);
+  font-size: 1.1875rem;
+  line-height: 1.75rem;
   -webkit-font-smoothing: antialiased;
 }
 
+@media (width >= 48rem) {
+  body {
+    font-size: 1.375rem;
+    line-height: 2rem;
+  }
+}
+
 ::selection {
-  background-color: var(--mark);
-  color: var(--ink);
+  background-color: var(--ink);
+  color: var(--paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--branch);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 3px;
 }
 
 .link {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--trunk);
-  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
 
 .link:hover {
-  text-decoration-color: currentColor;
+  color: var(--accent);
 }

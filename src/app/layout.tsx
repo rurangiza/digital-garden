@@ -27,7 +27,7 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0d0d" },
   ],
 };
 
@@ -39,7 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={wotfard.className}>
       <body>
-        <main className="isolate mx-auto flex max-w-[624px] flex-col gap-12 px-6 pt-12 pb-16 md:py-24">
+        <main className="isolate mx-auto max-w-[67.5rem] px-5.5 pt-10 pb-16 md:px-9 md:pt-18 md:pb-24 lg:px-14">
           {children}
         </main>
       </body>
