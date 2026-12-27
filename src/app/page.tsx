@@ -8,8 +8,8 @@ export default function Home() {
     <>
       <DotGrid />
       <header>
-        <h1 className="text-big">Arsène Rurangiza</h1>
-        <p className="max-w-[23em] text-big text-pretty text-soft">
+        <h1 className="text-title">Arsène Rurangiza</h1>
+        <p className="mt-3.5 max-w-[36em] text-intro text-pretty text-mute md:mt-5">
           I work as an AI engineer, focused on shipping agents you can trust in
           production. On the side, I like building tools for learning and
           thinking&nbsp;creatively.
