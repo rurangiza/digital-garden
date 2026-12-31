@@ -20,7 +20,7 @@ export default function SideProjectsTree() {
           <div className="pb-10 md:pb-13">
             <h2 className="text-name text-balance">
               {project.url ? (
-                <a className="link" href={project.url}>
+                <a className="link py-2" href={project.url}>
                   {project.name}
                 </a>
               ) : (
