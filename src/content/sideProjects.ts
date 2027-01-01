@@ -5,7 +5,7 @@ export type SideProject = {
   url?: string;
 };
 
-/** Newest first. The first project is drawn as the current one. */
+/** Newest first. Each one is drawn as an open branch, on its own line. */
 export const sideProjects: SideProject[] = [
   {
     name: "Down at 4AM",
@@ -16,7 +16,7 @@ export const sideProjects: SideProject[] = [
   {
     name: "Lupin",
     description:
-      "A personal agent connected to the apps I use every day. It’s still in progress.",
+      "A personal agent connected to the apps I use every day. It’s still in\u00a0progress.",
   },
 ];
 
