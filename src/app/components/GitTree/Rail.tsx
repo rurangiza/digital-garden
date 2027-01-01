@@ -95,28 +95,30 @@ export function CurrentCommit({ lane }: { lane: number }) {
   );
 }
 
-/** A lane leaves the one on its left, one lane gap further down. */
-export function Fork({ lane, className }: { lane: number; className: string }) {
+/** A lane leaves main, one lane gap further down. */
+export function Fork({
+  lane = 1,
+  className,
+}: {
+  lane?: number;
+  className: string;
+}) {
+  const x = lane * 60;
+
   return (
     <Curve
-      lane={lane}
-      path="M10 60A30 30 0 0 1 40 30A30 30 0 0 0 70 0"
+      width={x + 20}
+      path={`M10 60A30 30 0 0 1 40 30H${x - 20}A30 30 0 0 0 ${x + 10} 0`}
       className={className}
     />
   );
 }
 
-/** A lane joins the one on its left again, one lane gap further up. */
-export function Merge({
-  lane,
-  className,
-}: {
-  lane: number;
-  className: string;
-}) {
+/** The first lane joins main again, one lane gap further up. */
+export function Merge({ className }: { className: string }) {
   return (
     <Curve
-      lane={lane}
+      width={80}
       path="M10 0A30 30 0 0 0 40 30A30 30 0 0 1 70 60"
       className={className}
     />
@@ -125,21 +127,20 @@ export function Merge({
 
 /** Drawn for a line 20 thick, which makes the lanes 60 apart. */
 function Curve({
-  lane,
+  width,
   path,
   className,
 }: {
-  lane: number;
+  width: number;
   path: string;
   className: string;
 }) {
   return (
     <svg
-      viewBox="0 0 80 60"
+      viewBox={`0 0 ${width} 60`}
       fill="none"
       strokeWidth="20"
-      className={`absolute h-(--lane-gap) w-auto max-w-none ${className}`}
-      style={{ left: `calc(${laneLeft(lane - 1)})` }}
+      className={`absolute left-0 h-(--lane-gap) w-auto max-w-none ${className}`}
     >
       <path d={path} />
     </svg>

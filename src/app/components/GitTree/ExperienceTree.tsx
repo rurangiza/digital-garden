@@ -100,7 +100,7 @@ function OpenBranch() {
         lane={1}
         className="top-(--node) bottom-[calc(var(--lane-gap)-var(--node)-1px)] bg-accent"
       />
-      <Fork lane={1} className="-bottom-(--node) stroke-accent" />
+      <Fork className="-bottom-(--node) stroke-accent" />
       <CurrentCommit lane={1} />
     </>
   );
@@ -110,12 +110,12 @@ function OpenBranch() {
 function MergedBranch() {
   return (
     <>
-      <Merge lane={1} className="top-(--node) stroke-ink" />
+      <Merge className="top-(--node) stroke-ink" />
       <Line
         lane={1}
         className="top-[calc(var(--node)+var(--lane-gap)-1px)] bottom-[calc(var(--lane-gap)-var(--node)-1px)] bg-ink"
       />
-      <Fork lane={1} className="-bottom-(--node) stroke-ink" />
+      <Fork className="-bottom-(--node) stroke-ink" />
     </>
   );
 }
