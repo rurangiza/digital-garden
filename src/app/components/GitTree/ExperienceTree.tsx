@@ -1,9 +1,9 @@
 import { experience } from "@/content/experience";
-import { CurrentCommit, Dot, Fork, Line, Merge, Rail, row } from "./Rail";
+import { CurrentCommit, Dot, Fork, Line, Merge, Rail, row, Tree } from "./Rail";
 
 export default function ExperienceTree() {
   return (
-    <ol>
+    <Tree lastLane={1}>
       {experience.map((role, i) => {
         const isCurrent = i === 0;
         const isLast = i === experience.length - 1;
@@ -23,7 +23,7 @@ export default function ExperienceTree() {
                     isOldest={isLast}
                     isMerged={isMerged}
                   />
-                  <Dot lane="main" size={0.5} className="bg-paper" />
+                  <Dot lane={0} size={0.5} className="bg-paper" />
                 </>
               )}
             </Rail>
@@ -44,7 +44,7 @@ export default function ExperienceTree() {
               <Rail className="col-start-1 row-start-2">
                 {/* Next to the first line of the description. */}
                 <Dot
-                  lane="side"
+                  lane={1}
                   y="calc(0.875rem + 0.5lh)"
                   size={0.35}
                   className="bg-paper"
@@ -61,7 +61,7 @@ export default function ExperienceTree() {
           </li>
         );
       })}
-    </ol>
+    </Tree>
   );
 }
 
@@ -83,7 +83,7 @@ function MainLine({
     : "bottom-[calc(100%-var(--node)-var(--line)/2)]";
   const bottom = isOldest ? `${firstRoleEnd} rounded-b-full` : "bottom-0";
 
-  return <Line lane="main" className={`bg-ink ${top} ${bottom}`} />;
+  return <Line lane={0} className={`bg-ink ${top} ${bottom}`} />;
 }
 
 /*
@@ -97,11 +97,11 @@ function OpenBranch() {
   return (
     <>
       <Line
-        lane="side"
+        lane={1}
         className="top-(--node) bottom-[calc(var(--lane-gap)-var(--node)-1px)] bg-accent"
       />
-      <Fork className="-bottom-(--node) stroke-accent" />
-      <CurrentCommit />
+      <Fork lane={1} className="-bottom-(--node) stroke-accent" />
+      <CurrentCommit lane={1} />
     </>
   );
 }
@@ -110,12 +110,12 @@ function OpenBranch() {
 function MergedBranch() {
   return (
     <>
-      <Merge className="top-(--node) stroke-ink" />
+      <Merge lane={1} className="top-(--node) stroke-ink" />
       <Line
-        lane="side"
+        lane={1}
         className="top-[calc(var(--node)+var(--lane-gap)-1px)] bottom-[calc(var(--lane-gap)-var(--node)-1px)] bg-ink"
       />
-      <Fork className="-bottom-(--node) stroke-ink" />
+      <Fork lane={1} className="-bottom-(--node) stroke-ink" />
     </>
   );
 }
