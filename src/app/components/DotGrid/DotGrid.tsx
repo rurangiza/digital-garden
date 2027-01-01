@@ -6,8 +6,8 @@ import { useEffect, useRef, useState } from "react";
 const margin = { x: 9, y: 6 };
 
 /**
- * The dotted background. The current commit sits on a dot, both lanes of the
- * tree run along the grid, and dots that would touch a word are left out.
+ * The dotted background. The current commit sits on a dot, every lane of the
+ * tree runs along the grid, and dots that would touch a word are left out.
  *
  * That last part needs the position of every line of text, so the dots are
  * drawn in the browser and fade in.
